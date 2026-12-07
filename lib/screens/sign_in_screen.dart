@@ -23,7 +23,7 @@ bool _obscurePassword = true;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Sing In')),
+      appBar: AppBar(title: Text('Sign In')),
     body: Center(
     child: SingleChildScrollView(
       child: Padding(
