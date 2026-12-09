@@ -46,7 +46,13 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
 
-      home: SignUpScreen(),
-    );
+      home: MainScreen(),
+      initialRoute: '/',
+      routes : {
+        '/homescreen' : (context) => const HomeScreen(),
+        '/signIn' :(context) => const SignInScreen(),
+        '/signUp' :(context) => const SignUpScreen()
+      }   
+      );
   }
 }

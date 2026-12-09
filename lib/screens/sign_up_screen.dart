@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SignUpScreen extends StatefulWidget {
   const new({super.key});
@@ -13,7 +14,6 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _usernameController =
       TextEditingController();
-
   final TextEditingController _passwordController =
       TextEditingController();
   final TextEditingController _namaController = TextEditingController();
@@ -22,10 +22,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
   bool _isSignedUp = false;
   bool _obscurePassword = true;
 
-  void SignUp(){
-    String name = _namaController.text.trim();
-    String username = _usernameController.text.trim();
-    String password = _passwordController.text.trim();
+  void SignUp() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final name = _namaController.text.trim();
+    final String username = _usernameController.text.trim();
+    final String password = _passwordController.text.trim();
 
     if(password.length<8 || !password.contains(RegExp(r'[A-Z]'))
         || !password.contains(RegExp(r'[a-z]'))
@@ -37,10 +38,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
           });
         return ;
     }
-    print("Sign Up berhasil");
-    print("Name : $name");
-    print("Username : $username");
-    print("Password : $password");
+    // print("Sign Up berhasil");
+    // print("Name : $name");
+    // print("Username : $username");
+    // print("Password : $password");
+
+    prefs.setString('FullName', name);
+    prefs.setString('Username', username);
+    prefs.setString('Password', password);
+
+    Navigator.pushReplacementNamed(context, 'signIn');
   }
 
   @override
